@@ -1,11 +1,9 @@
+{% unless page.collection == 'probability' %}
 <aside class="lecture-source" aria-label="교재 읽기">
   <strong>교재와 함께 읽기</strong>
-  {% if page.collection == 'probability' %}
-  <p>{{ page.reading | escape }} <a href="https://www.wiley.com/en-us/applied-statistics-and-probability-for-engineers-7th-edition-p-9781119400363">공학 통계 참고 교재</a></p>
-  {% else %}
   <p>Timothy D. Barfoot, <cite>State Estimation for Robotics</cite>, 2판. {{ page.reading | escape }} 쪽수는 2026년 9월 2일자 저자 초고의 인쇄 면수입니다. <a href="https://doi.org/10.1017/9781009299909">출판사에서 보기</a></p>
-  {% endif %}
 </aside>
+{% endunless %}
 <nav class="lecture-nav" aria-label="강의 이동">
   <a href="{{ course.index | relative_url }}">전체 강의 목차</a>
   {% assign ordered = site[page.collection] | sort: 'chapter' %}
