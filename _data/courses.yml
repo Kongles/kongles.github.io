@@ -1,3 +1,6 @@
+control:
+  title: 제어시스템 공학
+  index: /concepts/control-systems/
 lectures:
   title: 로봇 상태 추정
   index: /concepts/state-estimation/
