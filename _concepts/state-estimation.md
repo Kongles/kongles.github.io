@@ -11,12 +11,17 @@ Timothy D. Barfoot의 *State Estimation for Robotics* 2판을 장 순서대로 �
 
 ## 강의 순서
 
+처음 읽는다면 [1강의 거리 표지 세 개](#start-example)에서 출발하세요. 이미 필터를 쓰고 있다면 [5강의 센서 분산 역산](/state-estimation/05/#book-example), 라이다를 다룬다면 [7강의 빔 오차](/state-estimation/07/#book-example)와 [11강의 빔 시각별 정보량](/state-estimation/11/#book-example)에서 시작해도 좋습니다.
+
 {% assign lessons = site.lectures | sort: 'chapter' %}
 {% for lesson in lessons %}
 1. [{{ lesson.short }}]({{ lesson.url | relative_url }}) — {{ lesson.summary }}
 {% endfor %}
 
 ## 어떻게 공부할까?
+
+<span id="start-example"></span>
+**첫 계산.** 복도에 붙인 두 거리 표지에서 같은 눈금이 나왔다면 로봇 위치가 하나로 정해질까요? 종이에 두 원을 그린 뒤 교점을 찾아보세요. [1강에서 세 번째 표지를 어디에 붙여야 하는지 계산합니다.](/state-estimation/01/#book-example)
 
 **1–6강에서는 추정할 것을 정하고 확률을 계산합니다.** 종이 한 장에 사전분포, 관측식, 잡음 단위를 써 두세요. 3강의 두 시각 문제는 연립방정식으로 먼저 풀고 칼만 필터와 평활기로 다시 풉니다. 4강과 6강에서는 평균, 최빈값, 가우시안 근사의 중심과 폭을 따로 비교합니다.
 
