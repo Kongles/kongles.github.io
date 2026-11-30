@@ -1,0 +1,37 @@
+<section class="rail-demo" id="slam-corridor-demo" aria-label="재관측의 가중치를 바꾸는 복도 실험" hidden>
+  <label for="slam-corridor-sigma">마지막 표지 눈금의 표준편차 (m)</label>
+  <input id="slam-corridor-sigma" type="range" min="0.05" max="0.80" step="0.05" value="0.20">
+  <label for="slam-corridor-reading">마지막에 연결한 표지</label>
+  <select id="slam-corridor-reading">
+    <option value="3">같은 표지 · +3.00 m</option>
+    <option value="5">옆 표지를 잘못 연결 · +5.00 m</option>
+  </select>
+  <output class="rail-result" for="slam-corridor-sigma slam-corridor-reading" aria-live="polite"></output>
+</section>
+<script>
+(() => {
+  const demo = document.getElementById('slam-corridor-demo');
+  const sigma = demo.querySelector('input');
+  const reading = demo.querySelector('select');
+  const result = demo.querySelector('output');
+  function update() {
+    const deviation = Number(sigma.value);
+    const innovation = Number(reading.value) - 2.6;
+    const variance = 0.12 + deviation * deviation;
+    const adjustment = 0.04 * innovation / variance;
+    const unit = value => value.toFixed(2) + ' m';
+    sigma.setAttribute('aria-valuetext', unit(deviation));
+    result.textContent = [
+      '표준편차 ' + unit(deviation),
+      '중간 위치 ' + unit(2 - adjustment),
+      '마지막 위치 ' + unit(0.4 - 2 * adjustment),
+      '표지 위치 ' + unit(3 + adjustment),
+      '정규화된 혁신 ' + (innovation / Math.sqrt(variance)).toFixed(2) + ' σ'
+    ].join(' · ');
+  }
+  sigma.addEventListener('input', update);
+  reading.addEventListener('change', update);
+  update();
+  demo.hidden = false;
+})();
+</script>
