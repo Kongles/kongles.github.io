@@ -281,3 +281,5 @@ for loop_sigma in [0.10, 0.20]:
 <details class="lecture-answer" markdown="0"><summary>문제 6 풀이 보기</summary><p>여기서 비교한 원 방법 중에는 LIO-SAM의 포즈 그래프 갱신이 해당한다. 같은 장소로 돌아왔다는 상대 자세 제약이 이동 제약과 연결되어 중간 자세도 바뀐다. LOAM이나 FAST-LIO2에 외부 루프 모듈을 추가한 시스템이라면 그 모듈까지 포함해 설명해야 한다.</p></details>
 
 다시 A의 문틀을 보자. **LOAM**을 읽을 때는 “이 점이 어느 선이나 면에 대응했고, 직전 스윕과 주변 지도 중 어디에서 찾았나?”를 묻는다. **LIO-SAM**에서는 “이 정합이 어느 두 키프레임을 연결하고, 그 사이의 IMU 기록과 일치하나?”를 더 묻는다. **FAST-LIO2**에서는 “이 점 주변에 믿을 만한 평면이 있고, 그 잔차가 IMU로 예측한 상태의 어느 방향을 얼마나 고치나?”를 따져 보면 된다. [앞 강의에서 필터와 그래프의 차이 다시 보기](/concepts/slam-algorithms/#compare)
+
+같은 복도 주행을 2D 점유 격자로 바꾸면, 스캔을 맞추는 계산과 지나온 궤적을 고치는 계산은 어떻게 달라질까? [Cartographer에서 Ceres는 무엇을 세 번 푸는가?](/concepts/cartographer-ceres/)
